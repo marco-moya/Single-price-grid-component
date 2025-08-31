@@ -1,0 +1,166 @@
+$Teal-500: hsl(179, 62%, 43%);
+$Green-400: hsl(71, 73%, 54%);
+$Teal-100: hsl(204, 43%, 93%);
+$Gray-500: hsl(218, 22%, 67%);
+$font-Karla: "Karla", sans-serif;
+$font-size-16: 16px;
+
+@mixin content-center($direction: column, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin respond-to($breakpoint) {
+  @if($breakpoint == desktop) {
+    @media (min-width: 62rem) {@content}
+  }
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 2rem 0.7rem;
+  overflow-x: hidden;
+  font-family: $font-Karla;
+  font-size: $font-size-16;
+  @include content-center();
+  background-color: $Teal-100;
+}
+
+.pricing {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 6px;
+  overflow: hidden;
+  @include respond-to(desktop) {
+    max-width: 700px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: "description description" " plan benefits";
+  }
+
+  &__description {
+    padding: 2rem 1.5rem;
+    @include content-center();
+    align-items: start;
+    gap: 1rem;
+    background-color: #fff;
+    @include respond-to(desktop) {
+      grid-area: description;
+      padding: 2.5rem;
+    }
+  }
+  
+  &__title {
+    color: $Teal-500;
+    font-size: 1.5rem;
+  }
+
+  &__subtitle {
+    margin-top: 1rem;
+    color: $Green-400;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  &__text {
+    color: $Gray-500;
+    line-height: 1.8rem;
+    letter-spacing: 0.5px;
+  }
+
+  &__plan {
+    padding: 1.5rem;
+    @include content-center();
+    align-items: start;
+    gap: 1rem;
+    background-color: $Teal-500;
+    color: $Teal-100;
+    @include respond-to(desktop) {
+      grid-area: plan;
+      padding: 2.5rem;
+    }
+  }
+
+  &__plan-title {
+    font-size: 1.2rem;
+  }
+
+  &__plan-price {
+    @include content-center(row, start, center);
+    font-weight: 700;
+  }
+
+  &__plan-amount {
+    font-size: 2.2rem;
+  }
+
+  &__plan-period {
+    margin-left: 0.8rem;
+    color: $Teal-100;
+    font-size: 1.1rem;
+    opacity: 0.3;
+  }
+
+  &__plan-note {
+    font-size: 1.1rem;
+  }
+
+  &__button {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    color: $Teal-100;
+    background-color: $Green-400;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.2);
+  }
+  
+  &__button:hover {
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  &__benefits {
+    padding: 1.5rem;
+    color: $Teal-100;
+    background-color: $Teal-500;
+    opacity: 0.8;
+    @include respond-to(desktop) {
+      grid-area: benefits;
+      padding: 2.5rem;
+    }
+  }
+
+  &__benefits-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  &__benefits-list {
+    margin-top: 1rem;
+    list-style: none;
+  }
+
+  &__benefits-item {
+    margin-top: 0.2rem;
+    opacity: 0.8;
+  }
+
+}
+

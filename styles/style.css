@@ -1,0 +1,148 @@
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 2rem 0.7rem;
+  overflow-x: hidden;
+  font-family: "Karla", sans-serif;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: hsl(204, 43%, 93%);
+}
+
+.pricing {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 6px;
+  overflow: hidden;
+}
+@media (min-width: 62rem) {
+  .pricing {
+    max-width: 700px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: "description description" " plan benefits";
+  }
+}
+.pricing__description {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-items: start;
+  gap: 1rem;
+  background-color: #fff;
+}
+@media (min-width: 62rem) {
+  .pricing__description {
+    grid-area: description;
+    padding: 2.5rem;
+  }
+}
+.pricing__title {
+  color: hsl(179, 62%, 43%);
+  font-size: 1.5rem;
+}
+.pricing__subtitle {
+  margin-top: 1rem;
+  color: hsl(71, 73%, 54%);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.pricing__text {
+  color: hsl(218, 22%, 67%);
+  line-height: 1.8rem;
+  letter-spacing: 0.5px;
+}
+.pricing__plan {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-items: start;
+  gap: 1rem;
+  background-color: hsl(179, 62%, 43%);
+  color: hsl(204, 43%, 93%);
+}
+@media (min-width: 62rem) {
+  .pricing__plan {
+    grid-area: plan;
+    padding: 2.5rem;
+  }
+}
+.pricing__plan-title {
+  font-size: 1.2rem;
+}
+.pricing__plan-price {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  font-weight: 700;
+}
+.pricing__plan-amount {
+  font-size: 2.2rem;
+}
+.pricing__plan-period {
+  margin-left: 0.8rem;
+  color: hsl(204, 43%, 93%);
+  font-size: 1.1rem;
+  opacity: 0.3;
+}
+.pricing__plan-note {
+  font-size: 1.1rem;
+}
+.pricing__button {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1rem;
+  color: hsl(204, 43%, 93%);
+  background-color: hsl(71, 73%, 54%);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.2);
+}
+.pricing__button:hover {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.pricing__benefits {
+  padding: 1.5rem;
+  color: hsl(204, 43%, 93%);
+  background-color: hsl(179, 62%, 43%);
+  opacity: 0.8;
+}
+@media (min-width: 62rem) {
+  .pricing__benefits {
+    grid-area: benefits;
+    padding: 2.5rem;
+  }
+}
+.pricing__benefits-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.pricing__benefits-list {
+  margin-top: 1rem;
+  list-style: none;
+}
+.pricing__benefits-item {
+  margin-top: 0.2rem;
+  opacity: 0.8;
+}/*# sourceMappingURL=style.css.map */
